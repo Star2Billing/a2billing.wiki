@@ -32,7 +32,7 @@ This documentation assumes that you are using a .deb based distro that has used 
 folder /var/lib/asterisk. If you compile from source the path by default is /var/lib/asterisk.
 
 The basic assumptions of this documentation is that used pre-packaged software and:
-    * your apache2 default root folder is /var/www
+    * your apache2 default root folder is /var/www/html
     * your asterisk sounds are under /usr/share/asterisk
     * your asterisk AGI folder is expected under /usr/share/asterisk
     * your apache2 runs as www-data (uid)
@@ -66,8 +66,14 @@ A2Billing also requires MCrypt module for PHP5::
 
 Asterisk is of course also needed::
 
-Install Asterisk 13 for Debian 7/8 and Ubuntu Server 14.04 too. 
+Install Asterisk 13 and your depencies like Dahdi and Libpri for Debian 7/8 and Ubuntu Server 14.04 too. 
 
+This command is just necessary for Ubuntu Server 14.04 before install Asterisk 13. 
+
+apt-get update  apt-get dist-upgrade 
+
+Install all dependencies for compile Asterisk
+ 
 apt-get install build-essential wget libssl-dev libncurses5-dev libnewt-dev libxml2-dev linux-headers-$(uname -r) libsqlite3-dev uuid-dev git-core subversion libjansson-dev sqlite autoconf automake libtool libncurses5-dev -y
 
 apt-get autoremove -y && apt-get autoclean -y
