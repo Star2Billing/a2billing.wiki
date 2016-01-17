@@ -19,7 +19,7 @@ billing and added value services platform.
 A2billing is a LAMP (Linux/Apache/Mysql/PHP) application that interfaces with
 Asterisk using both the AMI and AGI interfaces.
 
-This documentation has been tested using Ubuntu 12.04.
+This documentation has been tested using Ubuntu 14.04 and Debian 7/8. 
 
 
 1. A2Billing installation guide
