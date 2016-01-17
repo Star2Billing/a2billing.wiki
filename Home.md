@@ -348,7 +348,7 @@ Place the directories "admin" and "customer" into your webserver document root.
 
 Create a2billing folder in your web root folder::
 
-    mkdir /var/www//html/a2billing
+    mkdir /var/www/html/a2billing
     chown www-data:www-data /var/www/html/a2billing
 
 Create folder directory for monitoring Scripts::
