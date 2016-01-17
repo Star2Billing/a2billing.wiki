@@ -70,11 +70,11 @@ Install Asterisk 13 and your depencies like Dahdi and Libpri for Debian 7/8 and 
 
 This command is just necessary for Ubuntu Server 14.04 before install Asterisk 13. 
 
-apt-get update  apt-get dist-upgrade 
+apt-get update && apt-get dist-upgrade -y && reboot
 
 Install all dependencies for compile Asterisk
  
-apt-get install build-essential wget libssl-dev libncurses5-dev libnewt-dev libxml2-dev linux-headers-$(uname -r) libsqlite3-dev uuid-dev git-core subversion libjansson-dev sqlite autoconf automake libtool libncurses5-dev -y
+apt-get install build-essential wget libssl-dev libncurses5-dev libnewt-dev libxml2-dev linux-headers-$(uname -r) libsqlite3-dev uuid-dev git-core subversion libjansson-dev sqlite autoconf automake libtool libncurses5-dev vim -y
 
 apt-get autoremove -y && apt-get autoclean -y
 
@@ -246,7 +246,7 @@ Option 2::
 Open the file with your favorite text editor (vi is used in this example).
 If you are new to Linux, we recommend you to use the text editor Gedit::
 
-    vi /etc/a2billing.conf
+    vim /etc/a2billing.conf
 
 The only parameters that you need to change here is the database connection
 information, an example follows::
@@ -293,7 +293,7 @@ Run the sounds installation script available in the addons folder (IMPORTANT: th
 
 Configure the Asterisk Manager by editing the manager.conf file::
 
-    vi /etc/asterisk/manager.conf
+    vim /etc/asterisk/manager.conf
 
 Notice that we are using the default values (myasterisk, mycode) in this section. The configuration should look like this::
 
@@ -365,6 +365,7 @@ Option 1::
     cp -rf /usr/local/src/a2billing/agent /var/www/html/a2billing
     cp -rf /usr/local/src/a2billing/customer /var/www/html/a2billing
     cp -rf /usr/local/src/a2billing/common /var/www/html/a2billing
+    cp -rf /usr/local/src/a2billing/vendor /var/www/html/a2billing/vendor
 
 Option 2::
 
@@ -372,6 +373,7 @@ Option 2::
     ln -s /usr/local/src/a2billing/agent /var/www/html/a2billing/agent
     ln -s /usr/local/src/a2billing/customer /var/www/html/a2billing/customer
     ln -s /usr/local/src/a2billing/common /var/www/html/a2billing/common
+    ln -s /usr/local/src/a2billing/vendor /var/www/html/a2billing/vendor
 
 Fix the permissions of the templates_c folder in each of the UI::
 
@@ -399,7 +401,7 @@ The second context [did], will be used to route inward calls back to the users. 
 
 Edit extension.conf::
 
-    vi /etc/asterisk/extensions.conf
+    vim /etc/asterisk/extensions.conf
 
 and the following contexts::
 
