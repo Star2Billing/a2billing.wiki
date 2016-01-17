@@ -66,7 +66,49 @@ A2Billing also requires MCrypt module for PHP5::
 
 Asterisk is of course also needed::
 
-    apt-get install asterisk
+Install Asterisk 13 for Debian 7/8 and Ubuntu Server 14.04 too. 
+
+apt-get install build-essential wget libssl-dev libncurses5-dev libnewt-dev libxml2-dev linux-headers-$(uname -r) libsqlite3-dev uuid-dev git-core subversion libjansson-dev sqlite autoconf automake libtool libncurses5-dev -y
+
+apt-get autoremove -y && apt-get autoclean -y
+
+cd /usr/src/
+ 
+wget downloads.asterisk.org/pub/telephony/dahdi-linux-complete/dahdi-linux-complete-2.10.2+2.10.2.tar.gz
+
+tar zxvf dahdi-linux-complete*
+
+cd dahdi-linux-complete*
+
+make && make install && make config
+
+cd /usr/src/
+
+wget downloads.asterisk.org/pub/telephony/libpri/libpri-1.4-current.tar.gz   
+
+tar zxvf libpri*
+
+cd libpri*
+
+make && make install 
+
+cd /usr/src/
+
+wget downloads.asterisk.org/pub/telephony/asterisk/asterisk-13-current.tar.gz 
+
+tar zxvf asterisk*  
+
+cd asterisk* 
+
+./contrib/scripts/install_prereq install && ./bootstrap.sh 
+
+./configure &&  make menuselect && make && make install && make config
+ 
+make samples && cd 
+
+/etc/init.d/dahdi start
+/etc/init.d/asterisk start
+asterisk -vvvvvvvvvvvvr
 
 1.3.1 Extra software to support text-to-speech IVR monitoring
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
